@@ -1,0 +1,12 @@
+# Portfolio de Sarra Zenagui : site statique servi par un petit Caddy interne.
+# Publié seulement sur 172.17.0.1:8098 ; le Caddy partagé du serveur (neolinho) assure le HTTPS.
+# Les fichiers du site sont montés en lecture seule : une mise à jour (rsync de out/) est immédiate, sans redémarrage.
+services:
+  web:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    volumes:
+      - ./serveur-statique.Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+    ports:
+      - "172.17.0.1:8098:80"

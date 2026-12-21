@@ -1,0 +1,15 @@
+# Le portfolio dans un conteneur, sur cet ordinateur : même serveur Caddy que sur Oracle,
+# publié seulement sur http://localhost:8098 (aucun accès depuis le réseau).
+# Depuis le dossier portfolio :
+#   npm run build                                              (met à jour out/)
+#   docker compose -f deploy/docker-compose.local.yml up -d    (démarre)
+#   docker compose -f deploy/docker-compose.local.yml down     (arrête)
+name: portfolio-sarra-local
+services:
+  web:
+    image: caddy:2-alpine
+    volumes:
+      - ./oracle/serveur-statique.Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../out:/srv:ro
+    ports:
+      - "127.0.0.1:8098:80"

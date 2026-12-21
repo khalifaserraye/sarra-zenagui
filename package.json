@@ -1,0 +1,46 @@
+{
+  "name": "sarra-zenagui-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio et CV de Sarra Zenagui, pharmacienne diplômée d'État.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "serve out",
+    "typecheck": "tsc --noEmit",
+    "cv": "tsx scripts/build-cv.ts",
+    "cv:verify": "tsx scripts/verify-cv.ts",
+    "og": "tsx scripts/build-og.ts",
+    "assets": "npm run cv && npm run cv:verify && npm run og",
+    "qa": "tsx scripts/qa-site.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "docx": "^9.16.2",
+    "pdfjs-dist": "^4.10.38",
+    "postcss": "^8.5.34",
+    "puppeteer-core": "^24.43.1",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "5.9"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

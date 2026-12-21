@@ -1,0 +1,6 @@
+# Portfolio de Sarra Zenagui (projet ~/portfolio-sarra, site statique publié sur 172.17.0.1:8098)
+# Pour un nom de domaine à soi : ajouter le nom avant l'adresse sslip.io (après avoir créé l'enregistrement DNS A vers 141.253.99.12).
+sarra-zenagui.serrai.fr sarra-zenagui.141-253-99-12.sslip.io {
+	import securite
+	reverse_proxy host.docker.internal:8098
+}

@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Jetons de design — Pharmacy / Science / Human care
+   Contrastes vérifiés (WCAG AA) :
+   ink #0f2e27 / ivory ≈ 14:1 · teal-ink #24695f / ivory ≈ 6:1
+   muted #55635d / ivory ≈ 5.9:1 · mint #8fd5c7 / ink ≈ 8.7:1
+   (#2f8478 « teal » ≈ 4.2:1 : réservé aux éléments décoratifs et grands textes)
+   Vert « croix de pharmacie » (cross, cross-deep, cross-glow) : graphismes uniquement, jamais pour du texte.
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #0f2e27;
+  --color-forest: #1f4d43;
+  --color-pine: #2a6355;
+  --color-teal: #2f8478;
+  --color-teal-ink: #24695f;
+  --color-mint: #8fd5c7;
+  --color-glow: #4fe0c2;
+  --color-sage: #9db8a7;
+  --color-sage-200: #c9dacf;
+  --color-sage-100: #e3ece6;
+  --color-sage-50: #f0f5f1;
+  --color-ivory: #faf8f3;
+  --color-cream: #f3eee4;
+  --color-sand: #e9e1d3;
+  --color-blush: #ecd0c3;
+  --color-muted: #55635d;
+  --color-cross: #17a956;
+  --color-cross-deep: #0d7a3e;
+  --color-cross-glow: #4cf59a;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-blob: blob 18s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-slower: spin 70s linear infinite reverse;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
+  --animate-helix: helix 9s linear infinite;
+
+  @keyframes blob {
+    0%, 100% { border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%; }
+    33% { border-radius: 44% 56% 58% 42% / 46% 58% 42% 54%; }
+    66% { border-radius: 52% 48% 40% 60% / 58% 42% 58% 42%; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -14px, 0); }
+  }
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes helix {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, -25%, 0); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-feature-settings: 'ss01' on;
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-mint);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-extrabold uppercase tracking-[0.24em] text-teal-ink;
+  }
+  /* Petite croix de pharmacie devant chaque surtitre */
+  .eyebrow::before {
+    content: '';
+    @apply size-[0.8rem] shrink-0;
+    background: var(--color-cross);
+    clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
+  }
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+  /* Texture « papier » très légère pour sortir du rendu numérique trop lisse */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Respect de la préférence système « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
