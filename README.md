@@ -4,6 +4,7 @@ Site vitrine et générateur de CV de Sarra Zenagui, pharmacienne diplômée d'�
 
 - **Site** : Next.js 16 (App Router, export statique), React 19, TypeScript, Tailwind CSS 4, Motion, Lucide.
 - **CV** : générés à partir des mêmes données que le site. On obtient un PDF ATS, un PDF design et un DOCX ATS.
+- **En ligne** : https://khalifaserraye.github.io/sarra-zenagui/ (GitHub Pages, mis à jour à chaque `git push`) et https://sarra-zenagui.serrai.fr (serveur Oracle).
 
 ---
 
@@ -103,7 +104,7 @@ Le site n'est accessible qu'en **https://** : le pare-feu du serveur n'ouvre pas
 - Ou, sans dépôt : glisser-déposer le dossier `out/` sur app.netlify.com/drop.
 
 ### GitHub Pages (automatique)
-Le dépôt contient le workflow `.github/workflows/pages.yml`. **À chaque `git push` sur `main`**, GitHub construit le site et le publie sur `https://<compte>.github.io/<depot>/`. Le suivi se fait dans l'onglet *Actions* du dépôt.
+Le dépôt contient le workflow `.github/workflows/pages.yml`. **À chaque `git push` sur `main`**, GitHub construit le site et le publie sur `https://<compte>.github.io/<depot>/` (ici https://khalifaserraye.github.io/sarra-zenagui/). Le suivi se fait dans l'onglet *Actions* du dépôt.
 
 - Le sous-dossier `/<depot>` et l'adresse publique sont détectés automatiquement. Ils restent corrects si l'on ajoute un nom de domaine (*Settings → Pages → Custom domain*).
 - Pour l'envoi direct du formulaire : créer la variable de dépôt `FORM_ENDPOINT` (*Settings → Secrets and variables → Actions → Variables*).
