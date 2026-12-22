@@ -312,6 +312,7 @@ export const experiences: Experience[] = [
  */
 export const officineSharedMissions: string[] = [
   'Délivrance des médicaments, analyse des ordonnances, dispensation des antibiotiques sous protocole (angine, cystite), conseil pharmaceutique associé',
+  'Contrôle des ordonnances et coopération avec les médecins traitants et infirmiers',
   'Conseil en phytothérapie, aromathérapie, dermocosmétique et micronutrition',
   'Vaccination, TROD angine, cystite et tests COVID-grippe',
   'Vérification, transmission et réception des commandes ; mise à jour du stock',
