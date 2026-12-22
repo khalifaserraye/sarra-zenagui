@@ -233,7 +233,7 @@ export function Hero() {
               <span className="block text-[0.7rem] font-semibold text-muted">Université de Montpellier</span>
             </FloatingCard>
             <FloatingCard className="-right-4 top-[46%] sm:-right-10" floatDelay="-2s" delay={1.3} icon={<Syringe className="size-4" aria-hidden="true" />}>
-              Vaccination · TROD angine
+              TROD angine · cystite
             </FloatingCard>
             <FloatingCard className="-left-2 bottom-[6%] sm:-left-8" floatDelay="-4s" delay={1.5} icon={<Brain className="size-4" aria-hidden="true" />}>
               Master 2 · Neurosciences
