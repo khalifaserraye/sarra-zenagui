@@ -192,7 +192,7 @@ export function Hero() {
                   height={1001}
                   fetchPriority="high"
                   decoding="async"
-                  className="size-full object-cover object-center"
+                  className="size-full object-cover object-[50%_20%]"
                 />
               </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />

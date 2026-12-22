@@ -8,7 +8,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 import { CvDownload } from '@/components/ui/CvDownload';
 import { LinkedinIcon } from '@/components/ui/LinkedinIcon';
-import { MedicineBox } from '@/components/ui/MedicineBox';
 import { cn } from '@/lib/cn';
 
 type Status = { type: 'idle' | 'sending' | 'success' | 'error' | 'mailto'; message?: string };
@@ -155,7 +154,6 @@ export function Contact() {
 
             <Reveal delay={0.15}>
               <div className="on-dark mt-10 overflow-hidden rounded-[1.75rem] bg-ink p-7 text-ivory">
-                <MedicineBox className="-mx-2 -mt-3 mb-2" />
                 <p className="display text-2xl">Mon CV, en un clic</p>
                 <p className="mt-2 text-sm text-sage-200">
                   Version standard, optimisée pour les logiciels de recrutement (ATS), ou version design d’une page.
