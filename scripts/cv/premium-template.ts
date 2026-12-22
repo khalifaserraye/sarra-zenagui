@@ -22,8 +22,8 @@ import {
 } from '../../src/content/profile';
 import { esc, manropeFace, frauncesFace, extractionSafeCss, photoDataUri, qrDataUri } from './shared';
 
-/** GitHub Pages : seule version du portfolio accessible publiquement sans configuration de domaine. */
-const PORTFOLIO_URL = 'https://khalifaserraye.github.io/sarra-zenagui/';
+/** GitHub Pages, sous le compte de Sarra : adresse publique officielle du portfolio. */
+const PORTFOLIO_URL = 'https://sarrazenagui.github.io/sarra-zenagui/';
 
 const C = {
   ink: '#12332b',
@@ -301,7 +301,7 @@ main h2 .n{font-family:'Manrope';font-size:7pt;font-weight:800;color:${C.teal};l
   <h2>Portfolio</h2>
   <div class="qr">
     <img src="${qr}" alt="QR code vers le portfolio de Sarra Zenagui" width="68" height="68">
-    <span>khalifaserraye.github.io/sarra-zenagui</span>
+    <span>sarrazenagui.github.io/sarra-zenagui</span>
   </div>
 </aside>
 </div>
