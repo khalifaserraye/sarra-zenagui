@@ -191,7 +191,7 @@ aside{grid-area:aside;background:${C.ink};color:#eef4f0;padding:10.5mm 7.5mm 9mm
 /* photo */
 .photo{width:42mm;height:50mm;margin:0 auto 6mm;border-radius:22mm 22mm 4mm 4mm;overflow:hidden;position:relative;
   box-shadow:0 0 0 1.3mm ${C.forest},0 0 0 1.7mm ${C.mint};}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.35);transform-origin:50% 30%;}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transform:scale(1.35);transform-origin:50% 40%;}
 /* sidebar */
 aside h2{font-family:'Manrope';font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:${C.mint};margin:5.2mm 0 2mm;font-weight:800;}
 aside h2:first-of-type{margin-top:0;}
