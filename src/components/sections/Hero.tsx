@@ -13,7 +13,6 @@ import { CvDownload } from '@/components/ui/CvDownload';
 import { CountUp } from '@/components/ui/CountUp';
 import { CrossMark } from '@/components/ui/CrossMark';
 import { PharmacyCross } from '@/components/illustrations/PharmacyCross';
-import { Capsule, Tablet } from '@/components/illustrations/Pills';
 import { cn } from '@/lib/cn';
 
 function SplitName({ text, delay = 0, className }: { text: string; delay?: number; className?: string }) {
@@ -46,8 +45,6 @@ export function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const yPhoto = useTransform(scrollYProgress, [0, 1], [0, 90]);
   const yMolA = useTransform(scrollYProgress, [0, 1], [0, -180]);
-  const yMolB = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const yMolC = useTransform(scrollYProgress, [0, 1], [0, -240]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
@@ -61,22 +58,6 @@ export function Hero() {
         <motion.div style={{ y: yMolA }} className="absolute left-[41%] top-[11%] hidden w-28 text-teal/35 lg:block">
           <div className="animate-float-slow">
             <Molecule name="paracetamol" strokeWidth={2.2} />
-          </div>
-        </motion.div>
-        {/* gélules et comprimé flottants */}
-        <motion.div style={{ y: yMolB }} className="absolute bottom-[9%] left-[41%] hidden w-28 opacity-90 lg:block">
-          <div className="animate-float">
-            <Capsule className="w-full -rotate-[28deg]" />
-          </div>
-        </motion.div>
-        <motion.div style={{ y: yMolC }} className="absolute right-[5%] top-[14%] hidden w-14 xl:block">
-          <div className="animate-float-slow [animation-delay:-4s]">
-            <Tablet className="w-full rotate-[32deg]" />
-          </div>
-        </motion.div>
-        <motion.div style={{ y: yMolA }} className="absolute left-[2.5%] top-[36%] hidden w-16 opacity-80 xl:block">
-          <div className="animate-float-slow [animation-delay:-7s]">
-            <Capsule className="w-full rotate-[62deg]" a="var(--color-cross)" b="#f3eee4" />
           </div>
         </motion.div>
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ivory" />

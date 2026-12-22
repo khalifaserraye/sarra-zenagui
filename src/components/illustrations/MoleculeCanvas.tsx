@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
  * Réseau moléculaire animé (canvas 2D).
  * - nœuds « atomes » reliés par des « liaisons » selon la distance ;
  * - quelques cycles hexagonaux en rotation lente (cycles aromatiques) ;
- * - en mode « pharmacie » : quelques croix vertes et gélules parmi les atomes ;
+ * - en mode « pharmacie » : quelques croix vertes parmi les atomes ;
  * - interaction douce au pointeur ;
  * - pause hors écran / onglet masqué ; image fixe si « réduire les animations ».
  */
@@ -23,7 +23,7 @@ export function MoleculeCanvas({
   color?: string;
   /** RVB de l'accent lumineux près du pointeur */
   accent?: string;
-  /** « pharmacy » : ajoute des croix de pharmacie et des gélules */
+  /** « pharmacy » : ajoute des croix de pharmacie */
   motif?: 'molecule' | 'pharmacy';
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -42,13 +42,10 @@ export function MoleculeCanvas({
     let raf = 0;
     let running = false;
 
-    type Kind = 'dot' | 'ring' | 'cross' | 'capsule';
+    type Kind = 'dot' | 'ring' | 'cross';
     type P = { x: number; y: number; vx: number; vy: number; r: number; kind: Kind; a: number; va: number };
     const kindOf = (i: number): Kind => {
-      if (motif === 'pharmacy') {
-        if (i % 7 === 3) return 'cross';
-        if (i % 8 === 5) return 'capsule';
-      }
+      if (motif === 'pharmacy' && i % 7 === 3) return 'cross';
       return i % 9 === 0 ? 'ring' : 'dot';
     };
     let pts: P[] = [];
@@ -147,22 +144,6 @@ export function MoleculeCanvas({
           ctx!.fillStyle = 'rgba(23,169,86,0.42)';
           ctx!.fillRect(p.x - u / 2, p.y - u * 1.5, u, u * 3);
           ctx!.fillRect(p.x - u * 1.5, p.y - u / 2, u * 3, u);
-        } else if (p.kind === 'capsule') {
-          ctx!.save();
-          ctx!.translate(p.x, p.y);
-          ctx!.rotate(p.a);
-          ctx!.beginPath();
-          if (typeof ctx!.roundRect === 'function') ctx!.roundRect(-12, -4.5, 24, 9, 4.5);
-          else (ctx as CanvasRenderingContext2D).rect(-12, -4.5, 24, 9);
-          ctx!.strokeStyle = `rgba(${color},0.4)`;
-          ctx!.lineWidth = 1.1;
-          ctx!.stroke();
-          ctx!.beginPath();
-          if (typeof ctx!.roundRect === 'function') ctx!.roundRect(-12, -4.5, 12, 9, [4.5, 0, 0, 4.5]);
-          else (ctx as CanvasRenderingContext2D).rect(-12, -4.5, 12, 9);
-          ctx!.fillStyle = `rgba(${color},0.3)`;
-          ctx!.fill();
-          ctx!.restore();
         } else if (p.kind === 'ring') {
           ctx!.strokeStyle = `rgba(${color},0.32)`;
           ctx!.lineWidth = 1.1;

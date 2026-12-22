@@ -191,7 +191,7 @@ aside{grid-area:aside;background:${C.ink};color:#eef4f0;padding:10.5mm 7.5mm 9mm
 /* photo */
 .photo{width:42mm;height:50mm;margin:0 auto 6mm;border-radius:22mm 22mm 4mm 4mm;overflow:hidden;position:relative;
   box-shadow:0 0 0 1.3mm ${C.forest},0 0 0 1.7mm ${C.mint};}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.35);transform-origin:50% 30%;}
 /* sidebar */
 aside h2{font-family:'Manrope';font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:${C.mint};margin:5.2mm 0 2mm;font-weight:800;}
 aside h2:first-of-type{margin-top:0;}
@@ -202,9 +202,9 @@ aside h2:first-of-type{margin-top:0;}
 .kv li{display:flex;justify-content:space-between;border-bottom:0.5pt solid rgba(255,255,255,.12);padding:1.6pt 0;font-size:8pt;}
 .kv li span:last-child{color:#bcd6cc;}
 aside p.plain{margin:0;font-size:8pt;color:#dfe9e3;}
-.qr{display:flex;align-items:center;gap:5pt;}
+.qr{display:flex;flex-direction:column;align-items:flex-start;gap:2mm;color:inherit;text-decoration:none;}
 .qr img{width:17mm;height:17mm;border-radius:2mm;background:#fff;padding:1.5mm;flex:none;}
-.qr span{font-size:6.8pt;line-height:1.3;color:#bcd6cc;overflow-wrap:break-word;}
+.qr span{font-size:6.8pt;line-height:1.3;color:#bcd6cc;overflow-wrap:break-word;text-decoration:underline;}
 /* en-tête */
 .kicker{font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:${C.teal};font-weight:800;margin:0 0 2mm;}
 h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30pt;line-height:1;margin:0;color:${C.ink};letter-spacing:-.01em;}
@@ -299,10 +299,10 @@ main h2 .n{font-family:'Manrope';font-size:7pt;font-weight:800;color:${C.teal};l
   <h2>Centres d’intérêt</h2>
   <p class="plain">${esc(interests)}</p>
   <h2>Portfolio</h2>
-  <div class="qr">
+  <a class="qr" href="${PORTFOLIO_URL}">
     <img src="${qr}" alt="QR code vers le portfolio de Sarra Zenagui" width="68" height="68">
     <span>sarrazenagui.github.io/sarra-zenagui</span>
-  </div>
+  </a>
 </aside>
 </div>
 </body>
