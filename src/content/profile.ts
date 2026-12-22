@@ -89,35 +89,37 @@ export const person = {
  * « Plus de 3 ans » = calcul sur les dates du CV d’origine (CDD + CDI, 05/2019 → 02/2026 ≈ 40 mois).
  */
 export const profileSummary =
-  "Pharmacienne diplômée d’État (Université de Montpellier, 2023), plus de 3 ans d’expérience en officine en Île-de-France et à Bordeaux. " +
-  'Délivrance et contrôle des ordonnances, conseil pharmaceutique en phytothérapie, aromathérapie et dermocosmétique, ' +
-  'vaccination, TROD angine et tests COVID-grippe, gestion des commandes et du stock, supervision de l’équipe. ' +
+  "Pharmacienne diplômée d’État (Université de Montpellier, 2023), plus de 3 ans d’expérience en officine depuis 2022 en Île-de-France et à Bordeaux. " +
+  'Délivrance et analyse des ordonnances, dispensation des antibiotiques sous protocole (angine, cystite), ' +
+  'conseil pharmaceutique en phytothérapie, aromathérapie, dermocosmétique et micronutrition, ' +
+  'vaccination, TROD angine et cystite, tests COVID-grippe, gestion des commandes et du stock, supervision de l’équipe. ' +
   'Une expérience hospitalière en urgences psychiatriques et un Master 2 international de neurosciences, ' +
   'avec des expériences de recherche en France et en Suède, complètent ce parcours. ' +
   'Recherche un CDI de pharmacienne adjointe en officine.';
 
 /** Profil court (CV premium, portfolio). */
 export const profileSummaryShort =
-  "Pharmacienne diplômée d’État (Montpellier, 2023), plus de 3 ans d’expérience en officine en Île-de-France et à Bordeaux : " +
-  'délivrance et contrôle des ordonnances, conseil en phytothérapie, aromathérapie et dermocosmétique, vaccination, TROD angine ' +
-  'et tests COVID-grippe, gestion des stocks et supervision de l’équipe. Expérience hospitalière en urgences psychiatriques, ' +
-  'Master 2 international de neurosciences et recherche en France et en Suède.';
+  "Docteur en pharmacie — Diplôme d’État, Université de Montpellier (2023), plus de 3 ans d’expérience en officine en Île-de-France et à Bordeaux : " +
+  'autonome, flexible, adaptable à plusieurs officines ; formée à la vaccination, aux TROD angine et cystite ' +
+  'et à la dispensation des antibiotiques sous protocole, à l’aise en conseil associé en dermocosmétique, micronutrition et phytothérapie. ' +
+  'Maîtrise de Winpharma et LGPI. Expérience hospitalière en urgences psychiatriques et Master 2 international de neurosciences.';
 
 /** Variantes prêtes à l’emploi — voir livrables/2-Guide-adapter-le-CV-a-une-offre.md */
 export const profileVariants = {
   conseil:
     "Pharmacienne diplômée d’État, plus de 3 ans d’expérience en officine, attachée au conseil et à l’accompagnement des patients. " +
-    'Conseil associé à la délivrance, en phytothérapie, aromathérapie, dermocosmétique et bien-être ; écoute active et accompagnement des patients. ' +
+    'Conseil associé à la délivrance, en phytothérapie, aromathérapie, dermocosmétique et micronutrition ; écoute active et accompagnement des patients. ' +
     'Expérience hospitalière en urgences psychiatriques et Master 2 de neurosciences. ' +
     'Recherche un CDI de pharmacienne adjointe dans une officine tournée vers le conseil.',
   services:
     "Pharmacienne diplômée d’État, plus de 3 ans d’expérience en officine en Île-de-France et à Bordeaux. " +
-    'Délivrance et contrôle des ordonnances, vaccination, TROD angine et tests COVID-grippe, supervision de l’équipe, ' +
-    'gestion des commandes, du stock et des inventaires. Habituée à Winpharma, LGPI et Périphar. ' +
+    'Délivrance et analyse des ordonnances, dispensation des antibiotiques sous protocole (angine, cystite), vaccination, ' +
+    'TROD angine et cystite, tests COVID-grippe, supervision de l’équipe, gestion des commandes et du stock. Habituée à Winpharma, LGPI et Périphar. ' +
     'Recherche un CDI de pharmacienne adjointe.',
   dermo:
     "Pharmacienne diplômée d’État, plus de 3 ans d’expérience en officine, avec une pratique du conseil en dermocosmétique, " +
-    'phytothérapie et aromathérapie. Délivrance et contrôle des ordonnances, conseil et vente, vaccination et TROD angine. ' +
+    'phytothérapie et aromathérapie. Délivrance et analyse des ordonnances, dispensation des antibiotiques sous protocole, ' +
+    'conseil et vente, vaccination et TROD angine et cystite. ' +
     'Recherche un CDI de pharmacienne adjointe dans une officine à forte activité parapharmacie.',
 } as const;
 
@@ -139,8 +141,8 @@ export const experiences: Experience[] = [
     contract: 'CDI',
     city: 'Neuilly-sur-Seine',
     start: '2024-09',
-    end: null, // À CONFIRMER : toujours en poste ? (CV d’origine daté de 02/2026)
-    context: 'Poste actuel, en CDI.',
+    end: '2026-09',
+    context: 'CDI en officine jusqu’en 09/2026.',
   },
   {
     id: 'hauts-de-saint-cloud',
@@ -194,6 +196,19 @@ export const experiences: Experience[] = [
   },
 
   // ---------- HÔPITAL, INDUSTRIE, RECHERCHE ET INTERNATIONAL (antéchronologique) ----------
+  {
+    id: 'alwis',
+    category: 'recherche-international',
+    organization: 'ALWiS',
+    organizationDetail: 'Algerian Women in Science',
+    role: 'Coordination de projet, puis ateliers d’apprentissage',
+    city: 'À distance', // À CONFIRMER : modalité exacte (à distance ?) et dates précises des deux phases
+    country: 'Algérie',
+    start: '2022-10',
+    end: '2023-09',
+    context: 'Conception et coordination du projet, puis animation d’ateliers d’apprentissage.',
+    tags: ['Coordination de projet', 'International'],
+  },
   {
     id: 'iins-cnrs',
     category: 'recherche-international',
@@ -296,12 +311,13 @@ export const experiences: Experience[] = [
  * elles restent donc rattachées à l’ensemble du bloc officine. // À CONFIRMER
  */
 export const officineSharedMissions: string[] = [
-  'Délivrance des médicaments, analyse et contrôle des ordonnances, conseil pharmaceutique associé',
-  'Conseil en phytothérapie, aromathérapie, dermocosmétique et bien-être',
-  'Vaccination, TROD angine et tests COVID-grippe',
-  'Vérification, transmission et réception des commandes ; mise à jour du stock et inventaire',
+  'Délivrance des médicaments, analyse des ordonnances, dispensation des antibiotiques sous protocole (angine, cystite), conseil pharmaceutique associé',
+  'Conseil en phytothérapie, aromathérapie, dermocosmétique et micronutrition',
+  'Vaccination, TROD angine, cystite et tests COVID-grippe',
+  'Vérification, transmission et réception des commandes ; mise à jour du stock',
   'Saisie des préparations magistrales et aide au préparatoire',
   'Supervision de l’équipe ; gestion des caisses',
+  // 'Coopération avec le médecin traitant', // À AJOUTER quand la formulation exacte est confirmée (note illisible : « ... inferier »)
 ];
 
 /* ------------------------------------------------------------------ */
@@ -329,17 +345,6 @@ export const education: Education[] = [
     start: '2020-09',
     end: '2021-07',
   },
-  {
-    id: 'bac',
-    title: 'Baccalauréat',
-    field: 'Sciences de la vie',
-    school: 'Lycée Hammou Boutlilis',
-    institution: '',
-    city: 'Oran',
-    country: 'Algérie',
-    start: '2013-09',
-    end: '2014-06',
-  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -350,16 +355,16 @@ export const education: Education[] = [
 export const keySkills: { label: string; items: string }[] = [
   {
     label: 'Dispensation',
-    items: 'délivrance des médicaments, analyse et contrôle des ordonnances, conseil pharmaceutique associé',
+    items: 'délivrance des médicaments, analyse des ordonnances, dispensation des antibiotiques sous protocole (angine, cystite), conseil pharmaceutique associé',
   },
   {
     label: 'Conseil et accompagnement',
-    items: 'phytothérapie, aromathérapie, dermocosmétique et bien-être, écoute active et accompagnement des patients, conseil et vente',
+    items: 'phytothérapie, aromathérapie, dermocosmétique et micronutrition, écoute active et accompagnement des patients, conseil et vente',
   },
-  { label: 'Prévention et dépistage', items: 'vaccination, TROD angine, tests COVID-grippe' },
+  { label: 'Prévention et dépistage', items: 'vaccination, TROD angine, cystite, tests COVID-grippe' },
   {
     label: 'Gestion de l’officine',
-    items: 'commandes (vérification, transmission, réception), stock et inventaire, préparations magistrales (saisie), caisse, supervision de l’équipe',
+    items: 'commandes (vérification, transmission, réception), stock, préparations magistrales (saisie), caisse, supervision de l’équipe',
   },
 ];
 
@@ -372,15 +377,16 @@ export const expertises: {
 }[] = [
   { id: 'conseil', title: 'Conseil pharmaceutique', text: 'Un conseil adapté à chaque patient, associé à la délivrance et à la demande spontanée.', group: 'Conseil' },
   { id: 'delivrance', title: 'Délivrance des médicaments', text: 'Délivrance des médicaments, avec les explications nécessaires au bon usage du traitement.', group: 'Dispensation' },
-  { id: 'ordonnances', title: 'Analyse des ordonnances', text: 'Analyse et contrôle des prescriptions avant la délivrance.', group: 'Dispensation' },
+  { id: 'ordonnances', title: 'Analyse des ordonnances', text: 'Analyse des prescriptions avant la délivrance.', group: 'Dispensation' },
+  { id: 'antibiotiques', title: 'Dispensation sous protocole', text: 'Dispensation des antibiotiques sous protocole, après TROD positif (angine, cystite).', group: 'Dispensation' },
   { id: 'accompagnement', title: 'Accompagnement des patients', text: 'Écoute active et accompagnement, nourris par une expérience aux urgences psychiatriques.', group: 'Conseil' },
-  { id: 'dermo', title: 'Dermocosmétique', text: 'Conseil en dermocosmétique et bien-être, de la routine de soin aux besoins spécifiques.', group: 'Conseil' },
+  { id: 'dermo', title: 'Dermocosmétique', text: 'Conseil en dermocosmétique et micronutrition, de la routine de soin aux besoins spécifiques.', group: 'Conseil' },
   { id: 'phyto', title: 'Phytothérapie', text: 'Conseil en phytothérapie, dans le respect des précautions et des interactions.', group: 'Conseil' },
   { id: 'aroma', title: 'Aromathérapie', text: 'Conseil en aromathérapie : usages, précautions d’emploi et contre-indications.', group: 'Conseil' },
   { id: 'vaccination', title: 'Vaccination', text: 'Vaccination à l’officine.', group: 'Prévention' },
-  { id: 'trod', title: 'TROD angine', text: 'Réalisation du test rapide d’orientation diagnostique de l’angine.', group: 'Prévention' },
+  { id: 'trod', title: 'TROD angine et cystite', text: 'Réalisation des tests rapides d’orientation diagnostique de l’angine et de la cystite.', group: 'Prévention' },
   { id: 'tests', title: 'Tests COVID-grippe', text: 'Réalisation de tests de dépistage COVID-grippe à l’officine.', group: 'Prévention' },
-  { id: 'stocks', title: 'Gestion des stocks', text: 'Commandes, réception, mise à jour du stock et inventaire.', group: 'Gestion' },
+  { id: 'stocks', title: 'Gestion des stocks', text: 'Commandes, réception, mise à jour du stock.', group: 'Gestion' },
   { id: 'preparations', title: 'Préparations magistrales', text: 'Saisie des préparations magistrales et aide au préparatoire.', group: 'Gestion' },
 ];
 
@@ -411,7 +417,7 @@ export const qualities: { title: string; text: string }[] = [
 /** Liste courte pour les CV. */
 export const qualitiesCv = 'Esprit d’équipe, adaptabilité, créativité, esprit d’initiative, méthode, organisation, rigueur';
 
-export const interests = 'Voyages, vie associative, pâtisserie et cuisines du monde, lecture, photographie, randonnée, natation';
+export const interests = 'Voyages, vie associative, randonnée, natation, photographie, pâtisserie et cuisines du monde, lecture';
 
 /* ------------------------------------------------------------------ */
 /* Utilitaires de dates                                                */

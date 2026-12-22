@@ -21,8 +21,8 @@ const GROUPS: { id: Category; icon: React.ComponentType<{ className?: string; 'a
   {
     id: 'officine',
     icon: CrossMark,
-    span: '2017 → aujourd’hui',
-    text: 'Du stage de 2017 au CDI actuel : six officines à Montpellier, Nanterre, Bordeaux, Paris, Saint-Cloud et Neuilly-sur-Seine.',
+    span: '2017 → 2026',
+    text: 'Du stage de 2017 au dernier CDI : six officines à Montpellier, Nanterre, Bordeaux, Paris, Saint-Cloud et Neuilly-sur-Seine.',
   },
   {
     id: 'hopital-industrie',
@@ -33,7 +33,7 @@ const GROUPS: { id: Category; icon: React.ComponentType<{ className?: string; 'a
   {
     id: 'recherche-international',
     icon: Microscope,
-    span: '2018 → 2021',
+    span: '2018 → 2023',
     text: 'Neurosciences, biochimie et pédagogie, en France, en Suède et en Corée du Sud.',
   },
 ];

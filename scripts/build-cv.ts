@@ -41,7 +41,7 @@ async function main() {
 
   const docs = [
     { key: 'ats' as const, html: atsHtml(), source: 'cv-ats.html' },
-    { key: 'premium' as const, html: premiumHtml(), source: 'cv-premium.html' },
+    { key: 'premium' as const, html: await premiumHtml(), source: 'cv-premium.html' },
   ];
 
   const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, args: ['--no-sandbox', '--font-render-hinting=none'] });

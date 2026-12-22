@@ -25,7 +25,7 @@ const CHAPTERS = [
   },
   {
     icon: CrossMark,
-    period: '2017 → aujourd’hui',
+    period: '2017 → 2026',
     title: 'L’officine',
     text: 'Six officines, de Montpellier à Neuilly-sur-Seine, en stage, en CDD puis en CDI.',
   },
@@ -83,7 +83,7 @@ export function About() {
           <div className="space-y-6 text-[1.075rem] leading-[1.8] text-ink/85">
             <Reveal>
               <p className="display text-[clamp(1.45rem,2.4vw,1.9rem)] font-normal leading-snug text-ink">
-                Pharmacienne diplômée d’État de l’Université de Montpellier, j’exerce en officine depuis 2022, aujourd’hui à
+                Pharmacienne diplômée d’État de l’Université de Montpellier, j’exerce en officine depuis 2022, dernièrement à
                 Neuilly-sur-Seine.
               </p>
             </Reveal>
@@ -91,7 +91,8 @@ export function About() {
               <p>
                 Au comptoir, j’analyse chaque ordonnance, je délivre les traitements et je conseille les patients en phytothérapie,
                 en aromathérapie comme en dermocosmétique. J’assure aussi la <strong className="font-bold text-ink">vaccination</strong>,
-                les <strong className="font-bold text-ink">TROD angine</strong> et les{' '}
+                les <strong className="font-bold text-ink">TROD angine et cystite</strong>, la{' '}
+                <strong className="font-bold text-ink">dispensation des antibiotiques sous protocole</strong> et les{' '}
                 <strong className="font-bold text-ink">tests COVID-grippe</strong>, sans perdre de vue la gestion des commandes, du
                 stock et la supervision de l’équipe.
               </p>

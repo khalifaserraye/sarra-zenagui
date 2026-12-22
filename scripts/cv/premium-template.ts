@@ -20,7 +20,10 @@ import {
   type Experience,
   type YearMonth,
 } from '../../src/content/profile';
-import { esc, manropeFace, frauncesFace, extractionSafeCss, photoDataUri } from './shared';
+import { esc, manropeFace, frauncesFace, extractionSafeCss, photoDataUri, qrDataUri } from './shared';
+
+/** GitHub Pages : seule version du portfolio accessible publiquement sans configuration de domaine. */
+const PORTFOLIO_URL = 'https://khalifaserraye.github.io/sarra-zenagui/';
 
 const C = {
   ink: '#12332b',
@@ -159,8 +162,9 @@ function renderOthers(list: Experience[]): string {
     .join('');
 }
 
-export function premiumHtml(): string {
+export async function premiumHtml(): Promise<string> {
   const photo = photoDataUri();
+  const qr = await qrDataUri(PORTFOLIO_URL);
   const officine = experiencesBy('officine');
   const others = otherExperiences();
 
@@ -198,6 +202,9 @@ aside h2:first-of-type{margin-top:0;}
 .kv li{display:flex;justify-content:space-between;border-bottom:0.5pt solid rgba(255,255,255,.12);padding:1.6pt 0;font-size:8pt;}
 .kv li span:last-child{color:#bcd6cc;}
 aside p.plain{margin:0;font-size:8pt;color:#dfe9e3;}
+.qr{display:flex;align-items:center;gap:5pt;}
+.qr img{width:17mm;height:17mm;border-radius:2mm;background:#fff;padding:1.5mm;flex:none;}
+.qr span{font-size:6.8pt;line-height:1.3;color:#bcd6cc;overflow-wrap:break-word;}
 /* en-tête */
 .kicker{font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:${C.teal};font-weight:800;margin:0 0 2mm;}
 h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30pt;line-height:1;margin:0;color:${C.ink};letter-spacing:-.01em;}
@@ -211,7 +218,7 @@ main h2 .n{font-family:'Manrope';font-size:7pt;font-weight:800;color:${C.teal};l
 .frieze{width:100%;height:auto;display:block;font-family:'Manrope';margin-top:1mm;}
 /* timeline */
 .tl{list-style:none;margin:0;padding:0 0 0 9pt;border-left:0.9pt solid ${C.sage100};}
-.tl-item{position:relative;margin:0 0 1.6mm;break-inside:avoid;}
+.tl-item{position:relative;margin:0 0 1.1mm;break-inside:avoid;}
 .tl-item::before{content:"";position:absolute;left:-12.3pt;top:2.6pt;width:5.4pt;height:5.4pt;border-radius:50%;background:${C.ivory};border:1.3pt solid ${C.teal};}
 .tl-head{display:flex;justify-content:space-between;gap:8pt;align-items:baseline;}
 .org{font-weight:700;color:${C.ink};font-size:8.9pt;}
@@ -241,10 +248,8 @@ main h2 .n{font-family:'Manrope';font-size:7pt;font-weight:800;color:${C.teal};l
     <line x1="100" y1="20" x2="100" y2="0"/><line x1="169" y1="140" x2="200" y2="158"/>
     <circle cx="100" cy="0" r="6"/><circle cx="200" cy="158" r="6"/>
   </svg>
-  <p class="kicker">${esc(person.headline)}</p>
   <h1>${esc(person.fullName)}</h1>
   <p class="title">${esc(person.targetTitle)}</p>
-  <p class="degree">${esc(person.degreeShort)}</p>
   <hr class="rule">
   <p class="summary">${esc(profileSummaryShort)}</p>
 
@@ -293,6 +298,11 @@ main h2 .n{font-family:'Manrope';font-size:7pt;font-weight:800;color:${C.teal};l
   <p class="plain">${esc(qualitiesCv)}</p>
   <h2>Centres d’intérêt</h2>
   <p class="plain">${esc(interests)}</p>
+  <h2>Portfolio</h2>
+  <div class="qr">
+    <img src="${qr}" alt="QR code vers le portfolio de Sarra Zenagui" width="68" height="68">
+    <span>khalifaserraye.github.io/sarra-zenagui</span>
+  </div>
 </aside>
 </div>
 </body>

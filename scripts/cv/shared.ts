@@ -5,6 +5,7 @@
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import QRCode from 'qrcode';
 
 /** Racine du projet portfolio (les scripts sont lancés via `npm run …` depuis cette racine). */
 export const ROOT = process.cwd();
@@ -49,6 +50,12 @@ export function photoDataUri(): string | null {
   const p = join(ROOT, 'public', 'images', 'sarra-portrait.jpg');
   if (!existsSync(p)) return null;
   return `data:image/jpeg;base64,${b64(p)}`;
+}
+
+/** QR code (SVG) encodant une URL, intégré en data URI. */
+export async function qrDataUri(text: string, darkColor = '#12332b'): Promise<string> {
+  const svg = await QRCode.toString(text, { type: 'svg', margin: 0, color: { dark: darkColor, light: '#ffffffff' } });
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
 export function esc(s: string): string {
