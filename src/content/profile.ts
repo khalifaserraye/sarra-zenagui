@@ -101,8 +101,8 @@ export const profileSummary =
 export const profileSummaryShort =
   "Docteur en pharmacie — Diplôme d’État, Université de Montpellier (2023), plus de 3 ans d’expérience en officine en Île-de-France et à Bordeaux : " +
   'autonome, flexible, adaptable à plusieurs officines ; formée à la vaccination, aux TROD angine et cystite ' +
-  'et à la dispensation des antibiotiques sous protocole, à l’aise en conseil associé en dermocosmétique, micronutrition et phytothérapie. ' +
-  'Maîtrise de Winpharma et LGPI. Expérience hospitalière en urgences psychiatriques et Master 2 international de neurosciences.';
+  'et à la dispensation des antibiotiques sous protocole, compétente en conseil associé en dermocosmétique, micronutrition et phytothérapie. ' +
+  'Maîtrise de Winpharma et LGPI.';
 
 /** Variantes prêtes à l’emploi — voir livrables/2-Guide-adapter-le-CV-a-une-offre.md */
 export const profileVariants = {
