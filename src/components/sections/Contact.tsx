@@ -7,7 +7,6 @@ import { FORM_ENDPOINT } from '@/lib/site';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 import { CvDownload } from '@/components/ui/CvDownload';
-import { CvShowcase } from '@/components/ui/CvShowcase';
 import { LinkedinIcon } from '@/components/ui/LinkedinIcon';
 import { cn } from '@/lib/cn';
 
@@ -155,7 +154,6 @@ export function Contact() {
 
             <Reveal delay={0.15}>
               <div className="on-dark mt-10 overflow-hidden rounded-[1.75rem] bg-ink p-7 text-ivory">
-                <CvShowcase className="-mx-2 -mt-3 mb-2" />
                 <p className="display text-2xl">Mon CV, en un clic</p>
                 <p className="mt-2 text-sm text-sage-200">
                   Version standard, optimisée pour les logiciels de recrutement (ATS), ou version design d’une page.
